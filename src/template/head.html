@@ -368,6 +368,8 @@
       margin: 16px 0;
       font-size: 14.5px;
     }
+    /* มือถือ: ตารางกว้างกว่าจอ → เลื่อนแนวนอนในกรอบตัวเอง ไม่ดันทั้งหน้าให้ล้น */
+    @media (max-width: 640px) { table:not(.skill-table) { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } table:not(.skill-table) :is(th, td) { min-width: 120px; } :is(p, li) > code, .file-badge { overflow-wrap: anywhere; max-width: 100%; } }
     thead th {
       background: var(--bg-secondary);
       padding: 10px 14px;
@@ -868,6 +870,7 @@
     }
     @media (max-width: 640px) {
       .journey-router { grid-template-columns: 1fr; margin-top: -36px; }
+      .journey-router::before { left: -20px; right: -20px; }  /* เดิม ±100vw ยื่นนอกจอ → ทั้งหน้ากว้าง 760px บนมือถือ */
     }
 
     /* ─── TOC Group Labels ─── */
@@ -931,6 +934,15 @@
     .skill-table code {
       font-size: 12.5px;
       white-space: nowrap;
+    }
+    /* มือถือ: ตาราง skill 3 คอลัมน์ล้นจอ → เรียงแต่ละแถวเป็นการ์ด (ชื่อ skill · ทำอะไร · ตัวอย่างคำสั่งสีจาง) */
+    @media (max-width: 640px) {
+      .skill-table, .skill-table tbody, .skill-table tr, .skill-table td { display: block; width: auto; }
+      .skill-table thead { display: none; }
+      .skill-table tr { padding: 14px 0; border-bottom: 1px solid var(--border, #e5e7eb); }
+      .skill-table td { padding: 0; border: 0; }
+      .skill-table td + td { margin-top: 6px; }
+      .skill-table td:nth-child(3) { color: var(--text-secondary); font-size: 13px; }
     }
 
     /* smooth scroll */
